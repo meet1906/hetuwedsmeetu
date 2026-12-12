@@ -279,10 +279,7 @@ const MEMORIES_DATA = [
       { type: "photo", src: "wedding/main-events/WhatsApp_Image_2026-02-17_at_13.41.53_1" },
       { type: "photo", src: "wedding/main-events/WhatsApp_Image_2026-02-17_at_13.41.53" }
     ],
-    reels: [
-      { title: "Carnival Reel", url: "https://site.fotoowl.ai/studio942/gallery/198677?album_selection=true&pass_key=7976" },
-      { title: "Sangeet Reel", url: "https://site.fotoowl.ai/studio942/gallery/198677?album_selection=true&pass_key=7976" }
-    ]
+    reels: []
   }
 ];
 

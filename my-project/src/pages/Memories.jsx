@@ -34,8 +34,20 @@ const isGoogleDriveLink = (url) => {
 
 // --- SUB-COMPONENTS ---
 
+// Reels that should not be shown in a given gallery. The Grand Wedding gallery
+// keeps its own wedding reel but no longer offers the Carnival / Sangeet reels.
+const HIDDEN_REELS = {
+  'grand-wedding': ['Carnival Reel', 'Sangeet Reel'],
+};
+
 const MemoryCard = ({ memory, index, openLightbox }) => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 });
+
+  const visibleReels = useMemo(() => {
+    const reels = memory.reels || [];
+    const hidden = HIDDEN_REELS[memory.id] || [];
+    return reels.filter((reel) => !hidden.includes(reel.title));
+  }, [memory.reels, memory.id]);
 
   return (
     <motion.div
@@ -105,9 +117,9 @@ const MemoryCard = ({ memory, index, openLightbox }) => {
           </motion.div>
         )}
 
-        {memory.reels && (
+        {visibleReels.length > 0 && (
           <div className="flex flex-wrap justify-center gap-4 mt-12">
-            {memory.reels.map((reel, i) => (
+            {visibleReels.map((reel, i) => (
               <a 
                 key={i}
                 href={reel.url}
