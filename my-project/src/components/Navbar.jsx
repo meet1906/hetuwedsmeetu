@@ -34,6 +34,7 @@ const Navbar = () => {
     { id: '/', label: 'Home' },
     // { id: '/journey', label: 'Our Journey' },
     { id: '/events', label: 'Events' },
+    { id: '/memories', label: 'Memories' },
     { id: '/videos', label: 'Wedding Videos' },
     { id: '/blessings', label: 'Blessings' }
   ];
